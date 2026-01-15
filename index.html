@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Issanda Ngolombe | Développeur Web Full Stack</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .gradient-text {
+      background: linear-gradient(to right, #818cf8, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+  <!-- EmailJS SDK -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script type="text/javascript">
+      (function () {
+        // https://dashboard.emailjs.com/admin/account
+        emailjs.init('KS8xPbMMxAuZnej7R');
+      })();
+  </script>
+</head>
+
+<body class="bg-slate-900 text-slate-300 antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- HEADER -->
+  <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <!-- Mobile Avatar (Hidden on lg screens) -->
+        <img src="pava.jpg" alt="Issanda"
+          class="w-10 h-10 rounded-full border-2 border-brand-500 lg:hidden shadow-lg object-cover">
+        <a href="#" class="font-display text-2xl font-bold text-white tracking-tight">
+          Issanda<span class="text-brand-500">.dev</span>
+        </a>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex space-x-8 text-sm font-medium">
+        <a href="#home" class="text-slate-300 hover:text-white transition-colors">Accueil</a>
+        <a href="#about" class="text-slate-300 hover:text-white transition-colors">À propos</a>
+        <a href="#services" class="text-slate-300 hover:text-white transition-colors">Services</a>
+        <a href="#projects" class="text-slate-300 hover:text-white transition-colors">Projets</a>
+        <a href="#contact"
+          class="bg-brand-600 hover:bg-brand-500 text-white px-5 py-2.5 rounded-full transition-all shadow-lg shadow-brand-500/20">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button class="md:hidden text-slate-300 hover:text-white p-2" onclick="toggleMenu()">
+        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu"
+      class="hidden md:hidden absolute top-20 left-0 w-full bg-slate-900/95 backdrop-blur-lg border-b border-slate-800 p-6 flex flex-col space-y-4 shadow-2xl">
+      <a href="#home" class="text-lg text-slate-300 hover:text-white font-medium" onclick="toggleMenu()">Accueil</a>
+      <a href="#about" class="text-lg text-slate-300 hover:text-white font-medium" onclick="toggleMenu()">À propos</a>
+      <a href="#services" class="text-lg text-slate-300 hover:text-white font-medium"
+        onclick="toggleMenu()">Services</a>
+      <a href="#projects" class="text-lg text-slate-300 hover:text-white font-medium" onclick="toggleMenu()">Projets</a>
+      <a href="#contact" class="text-lg text-brand-400 font-bold" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <script>
+      function toggleMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('hidden');
+      }
+
+      function sendEmail(e) {
+        e.preventDefault();
+
+        const serviceID = 'service_e6t9b2e';
+        const templateID = 'template_muz2cau';
+
+        const btn = document.getElementById('submit-btn');
+        const spinner = document.getElementById('btn-spinner');
+        const status = document.getElementById('form-status');
+        const originalText = btn.querySelector('span').innerText;
+
+        // Loading state
+        btn.disabled = true;
+        btn.querySelector('span').innerText = 'Envoi...';
+        spinner.classList.remove('hidden');
+        status.classList.add('hidden');
+
+        emailjs.sendForm(serviceID, templateID, '#contact-form')
+          .then(() => {
+            btn.disabled = false;
+            btn.querySelector('span').innerText = originalText;
+            spinner.classList.add('hidden');
+            status.innerText = "Message envoyé avec succès !";
+            status.classList.remove('hidden', 'text-red-500');
+            status.classList.add('text-green-500');
+            document.getElementById('contact-form').reset();
+          }, (err) => {
+            btn.disabled = false;
+            btn.querySelector('span').innerText = originalText;
+            spinner.classList.add('hidden');
+            status.innerText = "Erreur : Vérifiez vos IDs EmailJS ou réessayez.";
+            status.classList.remove('hidden', 'text-green-500');
+            status.classList.add('text-red-500');
+            console.error('EmailJS Error:', err);
+            alert("Attention: Le Service ID et Template ID doivent être configurés dans le code pour que l'email parte vraiment.");
+          });
+      }
+    </script>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+      <!-- Background Glow -->
+      <div
+        class="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-96 h-96 bg-brand-500/20 rounded-full blur-3xl pointer-events-none">
+      </div>
+      <div
+        class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none">
+      </div>
+
+      <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8">
+          <div
+            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/50 border border-slate-700 text-brand-400 text-sm font-medium">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            Disponible pour de nouveaux projets
+          </div>
+
+          <div class="space-y-4">
+            <p class="text-xl text-slate-400 font-medium">Bonjour, je suis</p>
+            <h1 class="text-5xl lg:text-7xl font-display font-bold text-white leading-tight">
+              Issanda <br />
+              <span class="gradient-text">Ngolombe</span>
+            </h1>
+            <h2 class="text-2xl lg:text-3xl text-slate-400 font-display">
+              Développeur Web Full Stack
+            </h2>
+          </div>
+
+          <p class="text-lg text-slate-400 max-w-lg leading-relaxed">
+            Je concois des expériences numériques exceptionnelles. Spécialisé dans la création de sites web modernes et
+            d'applications performantes pour donner vie à vos idées.
+          </p>
+
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects"
+              class="flex items-center gap-2 bg-white text-slate-900 px-7 py-3.5 rounded-full font-semibold hover:bg-slate-200 transition-colors">
+              Voir mes projets
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a href="#contact"
+              class="flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white border border-slate-700 hover:bg-slate-800 transition-colors">
+              Me contacter
+            </a>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex relative lg:h-[600px] items-center justify-center">
+          <div class="relative z-10 w-72 h-72 lg:w-96 lg:h-96">
+            <div
+              class="absolute inset-0 bg-gradient-to-tr from-brand-600 to-purple-600 rounded-full blur-2xl opacity-50 animate-pulse">
+            </div>
+            <img src="pava.jpg" alt="Issanda Ngolombe"
+              class="relative w-full h-full object-cover object-top rounded-full border-4 border-slate-800 shadow-2xl">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="py-24 bg-slate-800/50">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row gap-16 items-center">
+          <div class="w-full md:w-1/2 relative group">
+            <div
+              class="absolute -inset-2 bg-gradient-to-r from-brand-500 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000">
+            </div>
+            <img src="pava.jpg"
+              class="relative w-full rounded-2xl shadow-2xl rotate-3 group-hover:rotate-0 transition-transform duration-500"
+              alt="About Me">
+          </div>
+
+          <div class="w-full md:w-1/2 space-y-6">
+            <h2 class="text-3xl font-display font-bold text-white">À propos de moi</h2>
+            <div class="space-y-4 text-slate-400 leading-relaxed">
+              <p>
+                Développeur passionné par les technologies modernes, je transforme des concepts complexes en interfaces
+                simples et intuitives. Mon expertise s'étend du front-end créatif au back-end robuste.
+              </p>
+              <p>
+                J'ai eu le privilège de travailler sur divers projets : de la fintech avec <strong
+                  class="text-brand-400">eBank@</strong> aux plateformes communautaires. Mon approche combine code
+                propre, performance et design centré utilisateur.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4">
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                <span class="block text-3xl font-bold text-white mb-1">3+</span>
+                <span class="text-sm text-slate-500">Années d'expérience</span>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                <span class="block text-3xl font-bold text-white mb-1">17+</span>
+                <span class="text-sm text-slate-500">Projets réussis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-24">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+          <h2 class="text-3xl font-display font-bold text-white mb-4">Mes Services</h2>
+          <p class="text-slate-400">Des solutions techniques adaptées à vos besoins business.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Service 1 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-brand-500/50 transition-all duration-300">
+            <div
+              class="w-12 h-12 bg-indigo-500/10 rounded-lg flex items-center justify-center mb-6 text-indigo-400 group-hover:text-indigo-300 group-hover:scale-110 transition-transform">
+              <!-- Code Icon -->
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Dév. Web</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Sites vitrines ultra-rapides et responsives utilisant les
+              dernières technologies.</p>
+          </div>
+
+          <!-- Service 2 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-brand-500/50 transition-all duration-300">
+            <div
+              class="w-12 h-12 bg-emerald-500/10 rounded-lg flex items-center justify-center mb-6 text-emerald-400 group-hover:text-emerald-300 group-hover:scale-110 transition-transform">
+              <!-- App Icon -->
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Apps Web</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Applications complexes (SaaS, Dashboards) scalables et
+              sécurisées.</p>
+          </div>
+
+          <!-- Service 3 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-brand-500/50 transition-all duration-300">
+            <div
+              class="w-12 h-12 bg-rose-500/10 rounded-lg flex items-center justify-center mb-6 text-rose-400 group-hover:text-rose-300 group-hover:scale-110 transition-transform">
+              <!-- Shield Icon -->
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Sécurité</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Authentification forte (JWT, OAuth) et protection des
+              données sensibles.</p>
+          </div>
+
+          <!-- Service 4 -->
+          <div
+            class="group p-8 rounded-2xl bg-slate-800/50 border border-slate-700/50 hover:bg-slate-800 hover:border-brand-500/50 transition-all duration-300">
+            <div
+              class="w-12 h-12 bg-amber-500/10 rounded-lg flex items-center justify-center mb-6 text-amber-400 group-hover:text-amber-300 group-hover:scale-110 transition-transform">
+              <!-- Maintenance Icon -->
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-3">Maintenance</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">Suivi technique, mises à jour et optimisation continue des
+              performances.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="py-24 bg-slate-800/50">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-display font-bold text-white mb-12 text-center">Projets Sélectionnés</h2>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div
+            class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-brand-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-500/10 group relative">
+            <div class="h-64 bg-slate-800 relative overflow-hidden cursor-pointer" onclick="openLightbox('ebank.png')">
+              <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent z-10 transition-colors"></div>
+
+              <!-- Image with 'Scroll on Hover' effect -->
+              <img src="ebank.png" alt="eBank@"
+                class="w-full h-auto min-h-full object-cover object-top transition-transform duration-[3s] ease-in-out group-hover:translate-y-[calc(-100%+16rem)] opacity-80 group-hover:opacity-100">
+
+              <div class="absolute bottom-4 left-4 z-20 flex gap-2">
+                <span class="bg-brand-600 text-xs font-bold px-2 py-1 rounded text-white shadow-lg">Fintech</span>
+                <span
+                  class="bg-slate-900/80 backdrop-blur text-xs font-bold px-2 py-1 rounded text-white shadow-lg flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  Voir grand
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">eBank@</h3>
+              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                Application web complète de gestion financière. Intègre un dashboard admin temps réel, des transactions
+                sécurisées et des rapports détaillés.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">React</span>
+                <span
+                  class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Node.js</span>
+                <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">MySQL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div
+            class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-brand-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-500/10 group relative">
+            <div class="h-64 bg-slate-800 relative overflow-hidden cursor-pointer"
+              onclick="openLightbox('rehoboth.png')">
+              <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent z-10 transition-colors"></div>
+
+              <!-- Image with 'Scroll on Hover' effect -->
+              <img src="rehoboth.png" alt="Rehoboth Intl."
+                class="w-full h-auto min-h-full object-cover object-top transition-transform duration-[3s] ease-in-out group-hover:translate-y-[calc(-100%+16rem)] opacity-80 group-hover:opacity-100">
+
+              <div class="absolute bottom-4 left-4 z-20 flex gap-2">
+                <span class="bg-purple-600 text-xs font-bold px-2 py-1 rounded text-white shadow-lg">Association</span>
+                <span
+                  class="bg-slate-900/80 backdrop-blur text-xs font-bold px-2 py-1 rounded text-white shadow-lg flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  Voir grand
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Rehoboth Intl.
+              </h3>
+              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                Site dynamique multilingue pour une organisation internationale. Gestion d'événements, blog et système
+                de donations.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">PHP</span>
+                <span
+                  class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">CodeIgniter</span>
+                <span
+                  class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Tailwind</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div
+            class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden hover:border-brand-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-brand-500/10 group relative">
+            <!-- 'Bonne manière': Lightbox trigger + Scroll Preview -->
+            <div class="h-64 bg-slate-800 relative overflow-hidden cursor-pointer"
+              onclick="openLightbox('gestion_ineter_eglise.png')">
+              <div class="absolute inset-0 bg-slate-900/10 group-hover:bg-transparent z-10 transition-colors"></div>
+
+              <!-- Image with 'Scroll on Hover' effect to see standard full page screenshots -->
+              <img src="gestion_ineter_eglise.png" alt="Gestion Inter-Églises"
+                class="w-full h-auto min-h-full object-cover object-top transition-transform duration-[3s] ease-in-out group-hover:translate-y-[calc(-100%+16rem)] opacity-80 group-hover:opacity-100">
+
+              <!-- Badges -->
+              <div class="absolute bottom-4 left-4 z-20 flex gap-2">
+                <span class="bg-teal-600 text-xs font-bold px-2 py-1 rounded text-white shadow-lg">Platform</span>
+                <span
+                  class="bg-slate-900/80 backdrop-blur text-xs font-bold px-2 py-1 rounded text-white shadow-lg flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                  </svg>
+                  Voir grand
+                </span>
+              </div>
+            </div>
+            <div class="p-6">
+              <h3 class="text-xl font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Inter-Structure
+              </h3>
+              <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                Plateforme collaborative de coordination. Permet l'échange de ressources et la planification unifiée
+                entre plusieurs entités.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">React</span>
+                <span class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">Node</span>
+                <span
+                  class="text-xs px-2 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700">PostgreSQL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-24 relative overflow-hidden">
+      <!-- decorative blobs -->
+      <div
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-600/10 rounded-full blur-3xl -z-10">
+      </div>
+
+      <div class="max-w-4xl mx-auto px-6">
+        <div class="bg-slate-800/80 backdrop-blur-xl rounded-3xl p-8 md:p-12 border border-slate-700 shadow-2xl">
+          <div class="grid md:grid-cols-2 gap-12">
+            <div>
+              <h2 class="text-3xl font-display font-bold text-white mb-6">Parlons de votre projet</h2>
+              <p class="text-slate-400 mb-8">
+                Je suis toujours intéressé par de nouveaux challenges. N'hésitez pas à me contacter pour une devis
+                gratuit ou juste pour dire bonjour.
+              </p>
+
+              <div class="space-y-4">
+                <div class="flex items-center gap-4 text-slate-300">
+                  <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <span>ngolompava@email.com</span>
+                </div>
+                <div class="flex items-center gap-4 text-slate-300">
+                  <div class="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center">
+                    <svg class="w-5 h-5 text-brand-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                    </svg>
+                  </div>
+                  <span>+257 76 602 382</span>
+                </div>
+              </div>
+            </div>
+
+            <form id="contact-form" class="space-y-4" onsubmit="sendEmail(event)">
+              <div>
+                <input type="text" name="name" placeholder="Votre Nom" required
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+              </div>
+              <div>
+                <input type="email" name="email" placeholder="Votre Email" required
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all">
+              </div>
+              <div>
+                <textarea name="message" rows="4" placeholder="Votre Message" required
+                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all"></textarea>
+              </div>
+              <button type="submit" id="submit-btn"
+                class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-3.5 rounded-lg transition-all transform hover:scale-[1.02] shadow-lg shadow-brand-500/25 flex justify-center items-center gap-2">
+                <span>Envoyer le message</span>
+                <svg id="btn-spinner" class="animate-spin h-5 w-5 text-white hidden" xmlns="http://www.w3.org/2000/svg"
+                  fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor"
+                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                  </path>
+                </svg>
+              </button>
+              <p id="form-status" class="text-center text-sm font-medium mt-2 hidden"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-12">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h3 class="text-2xl font-display font-bold text-white mb-4">Issanda.dev</h3>
+      <p class="text-slate-500 mb-8">© 2026 Issanda Ngolombe. Tous droits réservés.</p>
+      <div class="flex justify-center gap-6">
+        <!-- Social links (placeholders) -->
+        <a href="https://github.com/ITELETIQUE" class="text-slate-400 hover:text-white transition-colors">
+          <span class="sr-only">GitHub</span>
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/issanda-ngolombe-8590802b0"
+          class="text-slate-400 hover:text-white transition-colors">
+          <span class="sr-only">LinkedIn</span>
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path
+              d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    /* CSS for .hover-scroll-y to allow standard scrolling on hover */
+    .hover-scroll-y:hover {
+      overflow-y: auto;
+    }
+  </style>
+
+  <!-- Lightbox Script -->
+  <div id="lightbox"
+    class="fixed inset-0 bg-black/90 z-[60] hidden justify-center items-center opacity-0 transition-opacity duration-300 p-4"
+    onclick="closeLightbox()">
+    <img id="lightbox-img" src=""
+      class="max-w-full max-h-full rounded-lg shadow-2xl scale-95 transition-transform duration-300">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      img.src = src;
+      lightbox.classList.remove('hidden');
+      // Trigger reflow for transition
+      setTimeout(() => {
+        lightbox.classList.remove('opacity-0');
+        img.classList.remove('scale-95');
+        img.classList.add('scale-100');
+      }, 10);
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      const img = document.getElementById('lightbox-img');
+      lightbox.classList.add('opacity-0');
+      img.classList.remove('scale-100');
+      img.classList.add('scale-95');
+      setTimeout(() => {
+        lightbox.classList.add('hidden');
+        img.src = '';
+      }, 300);
+    }
+  </script>
+</body>
+
+</html>
